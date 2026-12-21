@@ -1,4 +1,8 @@
-# 🔄 CRM Revenue Operations Workflow
+<p align="center"><img src="docs/assets/banner.svg" alt="CRM Revenue Operations Workflow" width="100%"></p>
+
+<h1 align="center">CRM Revenue Operations Workflow</h1>
+
+> **Status: concept blueprint** documented from sandbox work — not a deployed production system. Figures in the author section are reported, not audited.
 
 [📋 Overview](#section-1) · [🎯 Key Capabilities](#section-2) · [🛠️ Architecture](#section-3) · [💼 Built by Naveen Sharma](#section-4)
 
@@ -25,9 +29,9 @@ flowchart LR
 
 [![HubSpot](https://img.shields.io/badge/HubSpot-CRM-ff7a59?style=for-the-badge&logo=hubspot)](https://hubspot.com)
 [![Zapier](https://img.shields.io/badge/Zapier-Integration-FF6B35?style=for-the-badge&logo=zapier)](https://zapier.com)
-[![Status](https://img.shields.io/badge/Status-Reference%20Architecture-blue?style=for-the-badge)](https://github.com)
+![Status](https://img.shields.io/badge/Status-Concept%20blueprint-blue?style=for-the-badge)
 
-**Enterprise HubSpot webhook gateway and payload formatter for revenue operations automation.**
+**Concept blueprint for a HubSpot webhook gateway and payload formatter for revenue-operations automation — documented from sandbox work, not a deployed production system.**
 
 ---
 
@@ -82,12 +86,10 @@ Database Write
 
 ## 💼 Built by Naveen Sharma
 
-**CRM Specialist | RevOps Architect | HubSpot Expert**
+**AI Automation & Integration Engineer | SaaS Implementation Specialist**
 
-- ✅ 4+ years SaaS implementation experience
-- ✅ 500+ form workflows configured
-- ✅ 25+ agencies supported
-- ✅ Production RevOps automation
+- SaaS implementation and workflow QA experience, including Bolt Healthcare (Aug 2022–May 2026, contract): configured intake workflows, conditional logic, and data mapping inside their platform
+- HubSpot, Zapier, Make, and n8n workflow design (project and sandbox work unless labelled otherwise)
 
 ---
 
