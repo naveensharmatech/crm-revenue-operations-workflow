@@ -1,4 +1,8 @@
-# 🔄 CRM Revenue Operations Workflow
+<p align="center"><img src="docs/assets/banner.svg" alt="CRM Revenue Operations Workflow" width="100%"></p>
+
+<h1 align="center">CRM Revenue Operations Workflow</h1>
+
+> **Status: concept blueprint** documented from sandbox work — not a deployed production system. Figures in the author section are reported, not audited.
 
 [📋 Overview](#section-1) · [🎯 Key Capabilities](#section-2) · [🛠️ Architecture](#section-3) · [💼 Built by Naveen Sharma](#section-4)
 
