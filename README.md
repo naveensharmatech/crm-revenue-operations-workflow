@@ -2,99 +2,58 @@
 
 <h1 align="center">CRM Revenue Operations Workflow</h1>
 
-> **Status: concept blueprint** documented from sandbox work — not a deployed production system. Figures in the author section are reported, not audited.
+<p align="center"><strong>A HubSpot webhook gateway and payload-formatting design for revenue-operations automation.</strong></p>
 
-[📋 Overview](#section-1) · [🎯 Key Capabilities](#section-2) · [🛠️ Architecture](#section-3) · [💼 Built by Naveen Sharma](#section-4)
+<p align="center">
+<img alt="HubSpot" src="https://img.shields.io/badge/HubSpot-CRM-ff7a59?style=flat-square&logo=hubspot&logoColor=white">
+<img alt="Zapier" src="https://img.shields.io/badge/Zapier-Integration-FF6B35?style=flat-square&logo=zapier&logoColor=white">
+<img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-Code_nodes-F7DF1E?style=flat-square&logo=javascript&logoColor=black">
+</p>
 
-### 🗺️ Visual overview
+## Overview
 
-A visual guide to the project and the documentation below.
+Revenue operations teams need CRM events they can trust downstream: when a contact or deal changes in HubSpot, other systems should receive clean, consistently mapped data — not raw webhook payloads that every consumer must re-interpret.
+
+This repository documents a middleware design for that flow: capture HubSpot events, transform and normalise the payload with JavaScript code nodes, map fields to a database schema, and persist the result with retry and fallback handling. It is a design and documentation repository; the patterns are intended to be implemented in your own HubSpot, Zapier, and database accounts.
+
+## Architecture
 
 ```mermaid
 flowchart LR
   A["HubSpot event"] --> B["Webhook middleware"]
   B --> C["Format payload"]
   C --> D["Map fields"]
-  D --> E["Database write"]
-  classDef input fill:#DBEAFE,stroke:#2563EB,color:#172554
-  classDef process fill:#FFF0DB,stroke:#FF6B35,color:#431407
-  classDef output fill:#DCFCE7,stroke:#16A34A,color:#14532D
-  class A input
-  class B,C,D process
-  class E output
+  D --> E[("Database write")]
+  C -.->|invalid payload| F["Retry / fallback"]
 ```
 
----
+1. **Capture** — webhook listeners receive HubSpot contact and deal update events.
+2. **Transform** — JavaScript code nodes format and normalise the payload: timestamps, casing, types, and nested properties.
+3. **Map** — source fields are aligned to database columns with an explicit mapping, so schema changes are visible in one place.
+4. **Persist** — the mapped record is written to the database; failures follow retry and fallback logic instead of being dropped silently.
 
+## Key capabilities
 
-[![HubSpot](https://img.shields.io/badge/HubSpot-CRM-ff7a59?style=for-the-badge&logo=hubspot)](https://hubspot.com)
-[![Zapier](https://img.shields.io/badge/Zapier-Integration-FF6B35?style=for-the-badge&logo=zapier)](https://zapier.com)
-![Status](https://img.shields.io/badge/Status-Concept%20blueprint-blue?style=for-the-badge)
+| Capability | Purpose |
+| --- | --- |
+| Webhook listeners | Capture HubSpot contact/deal updates |
+| Payload formatting | Transform and normalise data structures |
+| Code node examples | JavaScript customisation patterns |
+| Field mapping | Database column alignment |
+| Timestamp handling | Date/time standardisation |
+| Error handling | Retry and fallback logic |
 
-**Concept blueprint for a HubSpot webhook gateway and payload formatter for revenue-operations automation — documented from sandbox work, not a deployed production system.**
-
----
-
-<a id="section-1"></a>
-
-## 📋 Overview
-
-A middleware architecture demonstrating:
-
-✅ **Webhook Listener Setup** — Capture HubSpot events  
-✅ **Payload Transformation** — Format & normalize data  
-✅ **JavaScript Code Nodes** — Custom field mapping  
-✅ **Database Configuration** — Data persistence patterns  
-✅ **RevOps Automation** — Sales pipeline optimization  
-
----
-
-<a id="section-2"></a>
-
-## 🎯 Key Capabilities
-
-| Feature | Purpose |
-|---------|----------|
-| Webhook Listeners | Capture HubSpot contact/deal updates |
-| Payload Formatting | Transform data structures |
-| Code Node Examples | JavaScript customization patterns |
-| Field Mapping | Database column alignment |
-| Timestamp Handling | Date/time standardization |
-| Error Handling | Retry & fallback logic |
-
----
-
-<a id="section-3"></a>
-
-## 🛠️ Architecture
-
-```
-HubSpot Event Webhook
-    ↓
-Zapier Middleware
-    ↓
-Payload Transformation (Code Node)
-    ↓
-Field Mapping
-    ↓
-Database Write
-```
-
----
-
-<a id="section-4"></a>
-
-## 💼 Built by Naveen Sharma
-
-**AI Automation & Integration Engineer | SaaS Implementation Specialist**
-
-- SaaS implementation and workflow QA experience, including Bolt Healthcare (Aug 2022–May 2026, contract): configured intake workflows, conditional logic, and data mapping inside their platform
-- HubSpot, Zapier, Make, and n8n workflow design (project and sandbox work unless labelled otherwise)
-
----
-
-## 🔗 Documentation
+## Documentation
 
 - [Setup Guide](docs/SETUP.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Payload and mapping examples](docs/ARCHITECTURE.md)
+
+## Built by Naveen Sharma
+
+**AI Automation & Integration Engineer | SaaS Implementation Specialist**
+
+- SaaS implementation and workflow QA experience, including Bolt Healthcare (Aug 2022–May 2026, contract): configured intake workflows, conditional logic, and data mapping inside their platform.
+- HubSpot, Zapier, Make, and n8n workflow design.
+
+[Portfolio](https://naveensharma.net/) · [Opility](https://opility.com/) · [LinkedIn](https://www.linkedin.com/in/naveensharmatech/)
